@@ -20,6 +20,7 @@ Stack: Next.js 16 (App Router, Turbopack), React 19, TypeScript, Tailwind v4, fr
 
 ## Struktura
 
+- Prawda o produkcie (klienci, wyróżniki, czego nie wymyślać): `PRODUCT.md`.
 - Treści są w `src/lib/data.ts`: `navLinks`, `services`, `projects`, `processSteps`, `socialLinks`, `contactInfo`.
 - Kolejność sekcji w `src/app/page.tsx`: Hero → Usługi `#uslugi` → Aplikacje `#aplikacje` → Jak pracujemy `#jak-pracujemy` → O nas `#o-nas` → Strony `#strony` → Kontakt `#kontakt`.
 - **`navLinks` musi mieć tę samą kolejność co sekcje na stronie.** Linki w nagłówku i stopce są pisane jako `/#sekcja` (przez `next/link`), żeby działały też z podstron.
