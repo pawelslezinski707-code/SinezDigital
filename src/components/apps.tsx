@@ -17,7 +17,7 @@ export function Apps() {
         <SectionHeading
           note="aplikacje"
           title="Nad czym teraz pracujemy"
-          description="Aplikacja w trakcie tworzenia — możesz ją już otworzyć i sprawdzić samodzielnie."
+          description="Aplikacja w trakcie tworzenia. Możesz ją już otworzyć i sprawdzić samodzielnie."
         />
 
         {apps.map((app) => (
@@ -51,6 +51,14 @@ export function Apps() {
                 Otwórz aplikację
                 <ArrowUpRight className="h-4 w-4" />
               </a>
+
+              <p className="mt-8 text-base leading-relaxed text-foreground">
+                Uczysz albo prowadzisz kurs? Aplikację do nauki możemy zbudować też
+                dla Twojej szkoły.{" "}
+                <a href="#kontakt" className="link font-medium">
+                  Napisz do nas
+                </a>
+              </p>
             </div>
 
             <div className="relative lg:col-span-7">
@@ -66,7 +74,22 @@ export function Apps() {
                   />
                 </svg>
               </p>
-              <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-surface-border bg-card">
+              {app.imageMobile ? (
+                <div className="relative mx-auto aspect-[1/2] w-full max-w-72 overflow-hidden rounded-3xl border border-surface-border bg-card sm:hidden">
+                  <Image
+                    src={app.imageMobile}
+                    alt={`Ekran aplikacji ${app.name} na telefonie`}
+                    fill
+                    sizes="18rem"
+                    className="object-cover object-top"
+                  />
+                </div>
+              ) : null}
+              <div
+                className={`relative aspect-[16/10] overflow-hidden rounded-xl border border-surface-border bg-card ${
+                  app.imageMobile ? "hidden sm:block" : ""
+                }`}
+              >
                 <Image
                   src={app.image}
                   alt={`Ekran aplikacji ${app.name}`}

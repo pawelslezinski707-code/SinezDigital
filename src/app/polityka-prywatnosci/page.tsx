@@ -54,7 +54,7 @@ export default function PrivacyPolicyPage() {
             <Section title="2. Jakie dane zbieramy i po co">
               <p>
                 Zbieramy tylko dane, które sam(a) wpiszesz w formularzu kontaktowym:
-                imię i nazwisko, adres e-mail, temat i treść wiadomości.
+                imię i nazwisko, adres e-mail i treść wiadomości.
                 Wykorzystujemy je wyłącznie po to, żeby odpowiedzieć na Twoją
                 wiadomość i porozmawiać o Twoim pomyśle.
               </p>

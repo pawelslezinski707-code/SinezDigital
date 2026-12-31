@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
@@ -8,9 +8,16 @@ import { navLinks } from "@/lib/data";
 import { Container } from "@/components/ui/container";
 import { Logo } from "@/components/logo";
 
+// Kontakt ma w nagłówku własny przycisk, więc nie powtarzamy go w menu.
+const headerLinks = navLinks.filter((link) => link.href !== "#kontakt");
+
+// Linki do sekcji to zwykłe <a>: next/link nie przewija ponownie do tej samej sekcji.
+const contactHref = "/#kontakt";
+
 export function Header() {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const onScroll = () => setIsScrolled(window.scrollY > 8);
@@ -24,6 +31,17 @@ export function Header() {
     return () => {
       document.body.style.overflow = "";
     };
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setIsOpen(false);
+      menuButtonRef.current?.focus();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, [isOpen]);
 
   return (
@@ -42,22 +60,23 @@ export function Header() {
           </Link>
 
           <div className="hidden items-center gap-8 lg:flex">
-            {navLinks.map((link) => (
-              <Link
+            {headerLinks.map((link) => (
+              <a
                 key={link.href}
                 href={`/${link.href}`}
                 className="text-sm text-muted transition-colors hover:text-foreground"
               >
                 {link.label}
-              </Link>
+              </a>
             ))}
           </div>
 
-          <Link href="/#kontakt" className="btn-primary hidden px-5 py-2.5 lg:inline-flex">
+          <a href={contactHref} className="btn-primary hidden px-5 py-2.5 lg:inline-flex">
             Napisz do nas
-          </Link>
+          </a>
 
           <button
+            ref={menuButtonRef}
             type="button"
             onClick={() => setIsOpen((prev) => !prev)}
             aria-label={isOpen ? "Zamknij menu" : "Otwórz menu"}
@@ -69,29 +88,30 @@ export function Header() {
         </nav>
       </Container>
 
+      {/* Bez animacji height: framer-motion przywraca wtedy pozycję strony i kasuje skok do sekcji. */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.25, ease: "easeInOut" }}
-            className="overflow-hidden border-b border-surface-border bg-background lg:hidden"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.15, ease: "easeOut" }}
+            className="border-b border-surface-border bg-background lg:hidden"
           >
             <Container className="flex flex-col gap-1 py-4">
-              {navLinks.map((link) => (
-                <Link
+              {headerLinks.map((link) => (
+                <a
                   key={link.href}
                   href={`/${link.href}`}
                   onClick={() => setIsOpen(false)}
                   className="rounded-lg px-3 py-3 text-base text-foreground transition-colors hover:bg-surface"
                 >
                   {link.label}
-                </Link>
+                </a>
               ))}
-              <Link href="/#kontakt" onClick={() => setIsOpen(false)} className="btn-primary mt-2">
+              <a href={contactHref} onClick={() => setIsOpen(false)} className="btn-primary mt-2">
                 Napisz do nas
-              </Link>
+              </a>
             </Container>
           </motion.div>
         )}

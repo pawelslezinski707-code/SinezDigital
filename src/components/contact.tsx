@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Phone, Send, CheckCircle2, AlertCircle } from "lucide-react";
@@ -13,6 +13,13 @@ type Status = "idle" | "loading" | "success" | "error";
 
 export function Contact() {
   const [status, setStatus] = useState<Status>("idle");
+  const [sentTo, setSentTo] = useState("");
+  const successRef = useRef<HTMLHeadingElement>(null);
+
+  // Formularz znika po wysłaniu, więc fokus przechodzi na potwierdzenie.
+  useEffect(() => {
+    if (status === "success") successRef.current?.focus();
+  }, [status]);
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -37,8 +44,8 @@ export function Contact() {
 
       if (!response.ok) throw new Error("Request failed");
 
+      setSentTo(String(data.email));
       setStatus("success");
-      form.reset();
     } catch {
       setStatus("error");
     }
@@ -51,7 +58,7 @@ export function Contact() {
           <SectionHeading
             note="kontakt"
             title="Opowiedz nam o swoim pomyśle"
-            description="Wypełnij formularz lub zadzwoń — odpowiadamy w ciągu 24 godzin."
+            description="Wypełnij formularz lub zadzwoń. Odpowiadamy w ciągu 24 godzin."
           />
 
           <motion.div
@@ -91,112 +98,113 @@ export function Contact() {
           </motion.div>
         </div>
 
-        <motion.form
-          variants={fadeInUp}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-80px" }}
-          onSubmit={handleSubmit}
-          className="flex flex-col gap-5 rounded-2xl border border-surface-border bg-card p-6 sm:p-8 lg:col-span-7"
-        >
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-            <div className="flex flex-col gap-2">
-              <label htmlFor="name" className="text-sm font-medium text-foreground">
-                Imię i nazwisko
-              </label>
-              <input
-                id="name"
-                name="name"
-                type="text"
-                required
-                maxLength={100}
-                autoComplete="name"
-                className="field"
-                placeholder="Jan Kowalski"
-              />
-            </div>
-            <div className="flex flex-col gap-2">
-              <label htmlFor="email" className="text-sm font-medium text-foreground">
-                Adres e-mail
-              </label>
-              <input
-                id="email"
-                name="email"
-                type="email"
-                required
-                maxLength={200}
-                autoComplete="email"
-                className="field"
-                placeholder="jan@firma.pl"
-              />
-            </div>
-          </div>
-
-          <div className="flex flex-col gap-2">
-            <label htmlFor="subject" className="text-sm font-medium text-foreground">
-              Temat
-            </label>
-            <input
-              id="subject"
-              name="subject"
-              type="text"
-              maxLength={200}
-              className="field"
-              placeholder="Pomysł na aplikację"
-            />
-          </div>
-
-          <div className="flex flex-col gap-2">
-            <label htmlFor="message" className="text-sm font-medium text-foreground">
-              Wiadomość
-            </label>
-            <textarea
-              id="message"
-              name="message"
-              required
-              rows={5}
-              maxLength={5000}
-              className="field resize-none"
-              placeholder="Opisz swój pomysł — nawet w kilku zdaniach..."
-            />
-          </div>
-
-          <p className="text-xs leading-relaxed text-muted">
-            Wysyłając formularz, przekazujesz nam swoje dane, abyśmy mogli
-            odpowiedzieć na wiadomość. Szczegóły znajdziesz w{" "}
-            <Link
-              href="/polityka-prywatnosci"
-              className="link text-foreground"
+        {status === "success" ? (
+          <div className="flex flex-col items-start justify-center rounded-2xl border border-surface-border bg-card p-6 sm:p-8 lg:col-span-7">
+            <CheckCircle2 aria-hidden className="h-8 w-8 text-emerald-700" />
+            <h3
+              ref={successRef}
+              tabIndex={-1}
+              className="mt-4 text-2xl font-semibold tracking-tight text-foreground outline-none"
             >
-              polityce prywatności
-            </Link>
-            .
-          </p>
-
-          <button
-            type="submit"
-            disabled={status === "loading"}
-            className="btn-primary self-start disabled:cursor-not-allowed disabled:opacity-60"
-          >
-            <Send className="h-4 w-4" />
-            {status === "loading" ? "Wysyłanie..." : "Wyślij wiadomość"}
-          </button>
-
-          <div role="status" aria-live="polite">
-            {status === "success" && (
-              <p className="flex items-center gap-2 text-sm font-medium text-emerald-700">
-                <CheckCircle2 className="h-4 w-4" />
-                Dziękujemy! Odezwiemy się najszybciej, jak to możliwe.
-              </p>
-            )}
-            {status === "error" && (
-              <p className="flex items-center gap-2 text-sm font-medium text-red-700">
-                <AlertCircle className="h-4 w-4" />
-                Coś poszło nie tak. Spróbuj ponownie lub zadzwoń bezpośrednio.
-              </p>
-            )}
+              Dziękujemy, wiadomość wysłana
+            </h3>
+            <p className="mt-3 max-w-lg text-base leading-relaxed text-muted">
+              Odpiszemy na adres{" "}
+              <span className="font-medium break-all text-foreground">{sentTo}</span>.
+              Jeśli wolisz porozmawiać, zadzwoń.
+            </p>
+            <button type="button" onClick={() => setStatus("idle")} className="btn-ghost mt-8">
+              Napisz kolejną wiadomość
+            </button>
           </div>
-        </motion.form>
+        ) : (
+          <motion.form
+            variants={fadeInUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-80px" }}
+            onSubmit={handleSubmit}
+            className="flex flex-col gap-5 rounded-2xl border border-surface-border bg-card p-6 sm:p-8 lg:col-span-7"
+          >
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+              <div className="flex flex-col gap-2">
+                <label htmlFor="name" className="text-sm font-medium text-foreground">
+                  Imię i nazwisko
+                </label>
+                <input
+                  id="name"
+                  name="name"
+                  type="text"
+                  required
+                  maxLength={100}
+                  autoComplete="name"
+                  className="field"
+                  placeholder="Jan Kowalski"
+                />
+              </div>
+              <div className="flex flex-col gap-2">
+                <label htmlFor="email" className="text-sm font-medium text-foreground">
+                  Adres e-mail
+                </label>
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  required
+                  maxLength={200}
+                  autoComplete="email"
+                  className="field"
+                  placeholder="jan@przyklad.pl"
+                />
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-2">
+              <label htmlFor="message" className="text-sm font-medium text-foreground">
+                Wiadomość
+              </label>
+              <textarea
+                id="message"
+                name="message"
+                required
+                rows={5}
+                maxLength={5000}
+                className="field resize-none"
+                placeholder="Opisz swój pomysł, nawet w kilku zdaniach"
+              />
+            </div>
+
+            <p className="text-xs leading-relaxed text-muted">
+              Wysyłając formularz, przekazujesz nam swoje dane, abyśmy mogli
+              odpowiedzieć na wiadomość. Szczegóły znajdziesz w{" "}
+              <Link
+                href="/polityka-prywatnosci"
+                className="link text-foreground"
+              >
+                polityce prywatności
+              </Link>
+              .
+            </p>
+
+            <button
+              type="submit"
+              disabled={status === "loading"}
+              className="btn-primary self-start disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              <Send className="h-4 w-4" />
+              {status === "loading" ? "Wysyłanie..." : "Wyślij wiadomość"}
+            </button>
+
+            <div role="status" aria-live="polite">
+              {status === "error" && (
+                <p className="flex items-center gap-2 text-sm font-medium text-red-700">
+                  <AlertCircle className="h-4 w-4" />
+                  Coś poszło nie tak. Spróbuj ponownie lub zadzwoń bezpośrednio.
+                </p>
+              )}
+            </div>
+          </motion.form>
+        )}
       </Container>
     </section>
   );

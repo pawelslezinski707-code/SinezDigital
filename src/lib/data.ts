@@ -18,12 +18,12 @@ export const services: Service[] = [
   {
     title: "Aplikacje internetowe",
     description:
-      "Tworzymy aplikacje od pomysłu do działającego produktu — z kontami użytkowników, panelem administratora i zapisem danych.",
+      "Tworzymy aplikacje od pomysłu do działającego produktu, z kontami użytkowników, panelem administratora i zapisem danych. Działają w przeglądarce i można je zainstalować na telefonie.",
   },
   {
     title: "Pomoc z pomysłem",
     description:
-      "Masz pomysł, ale nie wiesz, od czego zacząć? Pomożemy zamienić go w prawdziwą rzecz.",
+      "Masz pomysł, ale nie wiesz, od czego zacząć? Wspólnie ustalimy, co ma robić i dla kogo.",
   },
   {
     title: "Kolory, projekt i styl",
@@ -33,7 +33,7 @@ export const services: Service[] = [
   {
     title: "Strony internetowe",
     description:
-      "Jeśli potrzebujesz strony zamiast aplikacji — też ją dla Ciebie zrobimy.",
+      "Jeśli potrzebujesz strony zamiast aplikacji, też ją dla Ciebie zrobimy.",
   },
 ];
 
@@ -45,6 +45,8 @@ export type Project = {
   category: ProjectCategory;
   categoryLabel: string;
   image: string;
+  /** Pionowy zrzut pokazywany na telefonie. */
+  imageMobile?: string;
   demoUrl?: string;
   liveUrl?: string;
   demo: boolean;
@@ -109,11 +111,12 @@ export const projects: Project[] = [
     name: "Hablamos",
     category: "aplikacje",
     categoryLabel: "W trakcie tworzenia",
-    image: "/portfolio/hablamos.jpg",
+    image: "/portfolio/hablamos-jasny.jpg",
+    imageMobile: "/portfolio/hablamos-telefon.jpg",
     liveUrl: "https://hablamons.vercel.app",
     demo: false,
     description:
-      "Hablamos to aplikacja do nauki hiszpańskiego dla Polaków, którą obecnie rozwijamy. Krótkie lekcje i testy, konta uczniów, rankingi klasy oraz panel administratora — z interfejsem w całości po polsku.",
+      "Hablamos to aplikacja do nauki hiszpańskiego dla Polaków, którą obecnie rozwijamy. Krótkie lekcje i testy, konta uczniów, rankingi klasy oraz panel administratora, z interfejsem w całości po polsku.",
     highlights: [
       "Krótka lekcja, a po niej test sprawdzający wiedzę z danego tematu",
       "Konta uczniów i ranking klasy, a także tryb gościa bez zakładania konta",
@@ -147,7 +150,7 @@ export const processSteps: ProcessStep[] = [
     number: "03",
     title: "Tworzenie",
     description:
-      "Budujemy całość zgodnie z projektem — z naciskiem na wydajność, responsywność i dostępność.",
+      "Budujemy całość zgodnie z projektem. Dbamy o to, żeby działała szybko i była wygodna na telefonie i komputerze.",
   },
   {
     number: "04",

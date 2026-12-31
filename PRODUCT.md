@@ -53,7 +53,7 @@ Nie konkurujemy deklaratywnie ceną ani szybkością.
 
 ## Evidence on Hand
 
-- **Hablamos** — prawdziwa aplikacja do nauki hiszpańskiego, w trakcie tworzenia: `https://hablamons.vercel.app`, zrzut `public/portfolio/hablamos.jpg`.
+- **Hablamos** — prawdziwa aplikacja do nauki hiszpańskiego, w trakcie tworzenia: `https://hablamons.vercel.app`, zrzuty `public/portfolio/hablamos-jasny.jpg` i `public/portfolio/hablamos-telefon.jpg`.
 - **Strony demonstracyjne** (fikcyjne, oznaczone jako demo): Studio Yogi Lotus, Trattoria Bella Vita, RemontPro w `public/demos/`.
 - **Brak:** opinii klientów, prawdziwych realizacji dla klientów, statystyk, logo klientów, historii firmy. Nie wymyślać ich.
 

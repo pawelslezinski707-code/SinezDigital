@@ -16,7 +16,7 @@ export function About() {
           className="max-w-4xl"
         >
           <p className="font-hand text-2xl text-accent">o nas</p>
-          <p className="mt-2 text-3xl leading-snug font-semibold tracking-tight text-foreground sm:text-5xl sm:leading-tight">
+          <h2 className="mt-2 text-3xl leading-snug font-semibold tracking-tight text-foreground sm:text-5xl sm:leading-tight">
             Współpracujemy z każdym, kto ma pomysł. Chętnie pomożemy zamienić go
             w{" "}
             <span className="relative inline-block whitespace-nowrap">
@@ -36,7 +36,7 @@ export function About() {
                 />
               </svg>
             </span>
-          </p>
+          </h2>
           <p className="mt-10 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
             Nie musisz mieć gotowego projektu ani wiedzieć, jak ma wyglądać. Razem
             wybierzemy kolory, projekt i styl, a potem zbudujemy z tego działający

@@ -7,7 +7,7 @@ const demos = projects.filter((project) => project.demoUrl);
 
 export function Websites() {
   return (
-    <section id="strony" className="pb-24 sm:pb-28">
+    <section id="strony" className="scroll-mt-24 pb-24 sm:pb-28">
       <Container>
         <div className="flex flex-col gap-8 rounded-2xl border-2 border-dashed border-muted/40 p-8 sm:p-10 lg:flex-row lg:items-center lg:justify-between">
           <div className="max-w-xl">
@@ -17,7 +17,7 @@ export function Websites() {
             </h2>
             <p className="mt-3 text-base leading-relaxed text-muted">
               Taką też możemy zrobić. Zobacz przykładowe projekty
-              demonstracyjne — to nie są strony prawdziwych klientów, ale
+              demonstracyjne. To nie są strony prawdziwych klientów, ale
               pokazują, jak może wyglądać Twoja.
             </p>
           </div>

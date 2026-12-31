@@ -7,6 +7,7 @@
   --card: #fffdf9;
   --surface-border: #e6dccd;
   --muted: #6b6157;
+  --field-border: #8c8275;
   --accent: #b5472f;
   --accent-hover: #9a3b26;
 }
@@ -18,6 +19,7 @@
   --color-card: var(--card);
   --color-surface-border: var(--surface-border);
   --color-muted: var(--muted);
+  --color-field-border: var(--field-border);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
   --font-sans: var(--font-instrument);
@@ -35,6 +37,11 @@ body {
 }
 
 @layer base {
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
   a:focus-visible,
   button:focus-visible,
   input:focus-visible,
@@ -54,7 +61,7 @@ body {
   }
 
   .field {
-    @apply rounded-lg border border-surface-border bg-card px-4 py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted/70 focus:border-foreground;
+    @apply rounded-lg border border-field-border bg-card px-4 py-3 text-base text-foreground transition-colors placeholder:text-muted focus:border-foreground sm:text-sm;
   }
 
   .link {

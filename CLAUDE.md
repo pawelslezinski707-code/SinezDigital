@@ -23,7 +23,7 @@ Stack: Next.js 16 (App Router, Turbopack), React 19, TypeScript, Tailwind v4, fr
 - Prawda o produkcie (klienci, wyróżniki, czego nie wymyślać): `PRODUCT.md`.
 - Treści są w `src/lib/data.ts`: `navLinks`, `services`, `projects`, `processSteps`, `socialLinks`, `contactInfo`.
 - Kolejność sekcji w `src/app/page.tsx`: Hero → Usługi `#uslugi` → Aplikacje `#aplikacje` → Jak pracujemy `#jak-pracujemy` → O nas `#o-nas` → Strony `#strony` → Kontakt `#kontakt`.
-- **`navLinks` musi mieć tę samą kolejność co sekcje na stronie.** Linki w nagłówku i stopce są pisane jako `/#sekcja` (przez `next/link`), żeby działały też z podstron.
+- **`navLinks` musi mieć tę samą kolejność co sekcje na stronie.** Linki w nagłówku i stopce są pisane jako `/#sekcja` (zwykłe `<a>`, nie `next/link`, bo ten nie przewija drugi raz do tej samej sekcji), żeby działały też z podstron. Menu mobilne nie może animować `height` we framer-motion: przywraca to pozycję strony i kasuje skok do sekcji.
 - Strony demo to pliki statyczne w `public/demos/<slug>/`, osadzane iframe'em (`demo-frame.tsx`) na podstronie `/portfolio/[slug]`. Na stronie głównej są tylko dyskretne linki w sekcji `#strony` (`websites.tsx`), bez osobnej sekcji portfolio.
 - Polityka prywatności: `/polityka-prywatnosci`, link w stopce i pod formularzem. Przy dodaniu analityki, cookies, nowych usług zewnętrznych lub zmianie demo zaktualizuj ją.
 - Wygląd (styl „od szkicu do aplikacji”, wybrany przez użytkownika 26.11.2026): ciepłe papierowe tło `#fbf6ee`, tekst `#2a231c`, jeden akcent ceglany `#b5472f` (tokeny w `globals.css`). Czcionki: Instrument Sans (wszystko) + Caveat (`font-hand`) tylko do krótkich odręcznych dopisków. Wspólne klasy `btn-primary`, `btn-ghost`, `field`, `link`.
@@ -45,3 +45,5 @@ Logo użytkownika (jednolity fiolet `#6D51EE`, znak `</>` w Courier New; gradien
 
 - Polityka prywatności: administrator to Paweł Śleziński (działalność niezarejestrowana, bez NIP), kontakt tylko telefoniczny. Po rejestracji firmy zaktualizuj dane w `/polityka-prywatnosci`.
 - Nie ma sekcji z opiniami klientów (nie dodawać bez prawdziwych opinii od użytkownika).
+- Obrazek do udostępniania (`src/app/opengraph-image.png`, 1200×630) jest statyczny. Przy zmianie hasła lub logo trzeba go odnowić.
+- Zrzuty Hablamos (`public/portfolio/hablamos-jasny.jpg`, `hablamos-telefon.jpg`) są z 1.01.2027. Aplikacja szybko się zmienia, więc warto je co jakiś czas odświeżyć.

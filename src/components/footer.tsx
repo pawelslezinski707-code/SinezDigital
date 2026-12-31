@@ -26,15 +26,15 @@ export function Footer() {
 
           <div>
             <h3 className="text-sm font-semibold text-foreground">Nawigacja</h3>
-            <ul className="mt-4 flex flex-col gap-3">
+            <ul className="mt-2 flex flex-col">
               {navLinks.map((link) => (
                 <li key={link.href}>
-                  <Link
+                  <a
                     href={`/${link.href}`}
-                    className="text-sm text-muted transition-colors hover:text-foreground"
+                    className="inline-flex min-h-11 items-center text-sm text-muted transition-colors hover:text-foreground sm:min-h-8"
                   >
                     {link.label}
-                  </Link>
+                  </a>
                 </li>
               ))}
             </ul>
@@ -42,8 +42,15 @@ export function Footer() {
 
           <div>
             <h3 className="text-sm font-semibold text-foreground">Kontakt</h3>
-            <ul className="mt-4 flex flex-col gap-3 text-sm text-muted">
-              <li>{contactInfo.phone}</li>
+            <ul className="mt-2 flex flex-col">
+              <li>
+                <a
+                  href={`tel:${contactInfo.phone.replace(/\s/g, "")}`}
+                  className="inline-flex min-h-11 items-center text-sm text-muted transition-colors hover:text-foreground sm:min-h-8"
+                >
+                  {contactInfo.phone}
+                </a>
+              </li>
             </ul>
           </div>
 
@@ -75,7 +82,7 @@ export function Footer() {
           </p>
           <Link
             href="/polityka-prywatnosci"
-            className="text-xs text-muted transition-colors hover:text-foreground"
+            className="inline-flex min-h-11 items-center text-xs text-muted transition-colors hover:text-foreground sm:min-h-8"
           >
             Polityka prywatności
           </Link>
