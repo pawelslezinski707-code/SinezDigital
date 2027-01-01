@@ -35,11 +35,11 @@ Stack: Next.js 16 (App Router, Turbopack), React 19, TypeScript, Tailwind v4, fr
 - Firma zajmuje się teraz tworzeniem aplikacji; strony internetowe tylko jako „też możemy zrobić”. Przekaz: współpracujemy z każdym, kto ma pomysł, pomagamy zamienić go w prawdziwą rzecz i wybrać kolory, projekt, styl.
 - Cennik, abonamenty opieki i upgrade SEO usunięte (26.11.2026).
 - Hablamos pokazywany jako aplikacja „W trakcie tworzenia”.
-- Nazwa i logo bez zmian. Dane kontaktowe bez zmian: tylko telefon, Instagram i TikTok (bez Facebooka, e-maila i adresu).
+- Nazwa bez zmian, logo zmienione 1.01.2027. Firma robi zwykłe aplikacje i internetowe. Dane kontaktowe bez zmian: tylko telefon, Instagram i TikTok (bez Facebooka, e-maila i adresu).
 
 ## Ikony i logo
 
-Logo użytkownika (jednolity fiolet `#6D51EE`, znak `</>` w Courier New; gradient usunięty 26.11.2026 na życzenie, bez innych zmian) jest w `src/components/logo.tsx`, `src/app/icon.svg`, `src/app/apple-icon.png` i `src/app/favicon.ico`. Przy zmianie logo trzeba odnowić **wszystkie trzy pliki**. `favicon.ico` kiedyś został domyślnym trójkątem Vercela i wprowadzał w błąd. Rastry renderuj jako pełny kwadrat bez przezroczystych rogów (headless Chrome domyślnie daje biały róg).
+Logo (od 1.01.2027) to sam napis „Sinez Digital” w Rubik Bold, jasny na ciemnym i ciemny na jasnym (plik właściciela: `~/Desktop/Logo Sinez Digital.pdf`). W nagłówku i stopce jest zwykłym tekstem. Ikona karty to litera „S” z tego napisu na `#17222c`: `src/app/icon.png`, `apple-icon.png`, `favicon.ico`. Stare fioletowe `</>` nie jest już logo.
 
 ## Znane niedociągnięcia
 

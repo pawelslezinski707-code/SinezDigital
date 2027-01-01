@@ -16,7 +16,7 @@ Typowa sytuacja odwiedzającego: ma pomysł, nie wie, od czego zacząć, i spraw
 
 ## Product Purpose
 
-Sinez Digital tworzy aplikacje internetowe — od pomysłu do działającego produktu. Pomaga dopracować pomysł, wybrać kolory, projekt i styl, a potem go zbudować. Strony internetowe robi jako dodatek („taką też możemy zrobić”).
+Sinez Digital tworzy zwykłe aplikacje (na telefon i komputer) i aplikacje internetowe — od pomysłu do działającego produktu. Pomaga dopracować pomysł, wybrać kolory, projekt i styl, a potem go zbudować. Strony internetowe robi jako dodatek („taką też możemy zrobić”).
 
 Strona `www.sinezdigital.com` ma przekonać osobę z pomysłem, żeby się odezwała (formularz lub telefon).
 

@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { navLinks, socialLinks, contactInfo } from "@/lib/data";
 import { Container } from "@/components/ui/container";
-import { Logo } from "@/components/logo";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -15,7 +14,6 @@ export function Footer() {
               href="/"
               className="flex items-center gap-2 text-base font-semibold text-foreground"
             >
-              <Logo className="h-8 w-8" />
               Sinez Digital
             </Link>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted">

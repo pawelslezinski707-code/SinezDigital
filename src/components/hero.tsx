@@ -10,7 +10,7 @@ export function Hero() {
             Z Twojego pomysłu składamy aplikację.
           </h1>
           <p className="mt-8 max-w-xl text-lg leading-relaxed sm:text-2xl sm:leading-snug">
-            Tworzymy aplikacje internetowe. Pomagamy dopracować pomysł, wybrać kolory i styl,
+            Tworzymy aplikacje na telefon i komputer, także internetowe. Pomagamy dopracować pomysł, wybrać kolory i styl,
             a potem zbudować całość.
           </p>
           <a href="#kontakt" className="btn-primary mt-10 sm:text-xl">

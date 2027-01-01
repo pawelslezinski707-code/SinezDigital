@@ -17,10 +17,11 @@ export const metadata: Metadata = {
     template: "%s | Sinez Digital",
   },
   description:
-    "Sinez Digital tworzy aplikacje internetowe. Współpracujemy z każdym, kto ma pomysł — pomagamy go dopracować, wybrać kolory i styl oraz zbudować. Robimy też strony internetowe.",
+    "Sinez Digital tworzy aplikacje na telefon i komputer, także internetowe. Współpracujemy z każdym, kto ma pomysł — pomagamy go dopracować, wybrać kolory i styl oraz zbudować. Robimy też strony internetowe.",
   keywords: [
     "tworzenie aplikacji",
     "aplikacje internetowe",
+    "aplikacje mobilne",
     "aplikacja na zamówienie",
     "tworzenie stron www",
     "projektowanie stron internetowych",

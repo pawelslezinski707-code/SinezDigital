@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
-import { contactInfo, navLinks } from "@/lib/data";
+import { navLinks } from "@/lib/data";
 import { Container } from "@/components/ui/container";
 import { ThemeToggle } from "@/components/theme-toggle";
 
@@ -54,7 +54,7 @@ export function Header() {
     >
       <Container>
         <nav className="flex h-18 items-center justify-between py-4" aria-label="Nawigacja główna">
-          <Link href="/" className="text-lg font-semibold text-foreground">
+          <Link href="/" className="text-xl font-bold text-foreground">
             Sinez Digital
           </Link>
 
@@ -71,13 +71,6 @@ export function Header() {
           </div>
 
           <div className="flex items-center gap-4">
-            <a
-              href={`tel:${contactInfo.phone.replace(/\s/g, "")}`}
-              className="hidden text-base font-extrabold hover:text-accent-text lg:inline"
-            >
-              {contactInfo.phone}
-            </a>
-
             <ThemeToggle />
 
             <button

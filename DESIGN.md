@@ -22,5 +22,5 @@ Ciemna strona (paleta od właściciela: #101820, #263746, #00C2A8, #F4F5F6, #FFF
 - Jeden przycisk główny `.btn-primary` (turkusowy z ciemnym napisem, narożniki 12px; biały na turkusie jest nieczytelny).
 - Numery tylko przy czterech krokach, bo to kolejność.
 - Nie: klocki, gradienty, świecące tła, odręczne dopiski, nadtytuły nad nagłówkami.
-- W nagłówku sama nazwa, bez ikonki. Logo (fiolet `#6D51EE`) zostaje w stopce i na ikonie karty.
+- Logo to napis „Sinez Digital” (Rubik 700), bez znaku graficznego; ikona karty to „S”.
 - Dwa wyglądy: ciemny (domyślny) i jasny, przełącznik w nagłówku. Jasny: tło `#f4f5f6`, tekst `#101820`, turkus jako tekst `#00705f`.
