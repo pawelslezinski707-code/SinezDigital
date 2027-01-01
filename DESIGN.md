@@ -1,7 +1,7 @@
 ---
 name: Sinez Digital
 colors:
-  background: "#101820"
+  background: "#17222c"
   foreground: "#f4f5f6"
   accent: "#00c2a8"
   surface: "#263746"

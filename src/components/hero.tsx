@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { Phone } from "@/components/phone";
 import { Container } from "@/components/ui/container";
 
 export function Hero() {
@@ -18,16 +18,7 @@ export function Hero() {
           </a>
         </div>
 
-        <div className="relative mx-auto aspect-[1/2] w-64 overflow-hidden rounded-[2.75rem] border-8 border-foreground bg-card sm:w-80 motion-safe:animate-[rise_700ms_cubic-bezier(0.22,1,0.36,1)]">
-          <Image
-            src="/portfolio/hablamos-telefon.jpg"
-            alt="Aplikacja Hablamos na telefonie"
-            fill
-            priority
-            sizes="20rem"
-            className="object-cover object-top"
-          />
-        </div>
+        <Phone />
       </Container>
     </section>
   );
