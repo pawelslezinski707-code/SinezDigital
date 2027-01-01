@@ -57,6 +57,14 @@ Nie konkurujemy deklaratywnie ceną ani szybkością.
 - **Strony demonstracyjne** (fikcyjne, oznaczone jako demo): Studio Yogi Lotus, Trattoria Bella Vita, RemontPro w `public/demos/`.
 - **Brak:** opinii klientów, prawdziwych realizacji dla klientów, statystyk, logo klientów, historii firmy. Nie wymyślać ich.
 
+## Confirmed 2027-01-01 (redesign)
+
+- Strona ma przekonywać przede wszystkim drogą od pomysłu do aplikacji.
+- Z projektów pokazujemy tylko Hablamos.
+- Na stronie można podać imię i nazwisko: Paweł Śleziński, z bezpośrednim kontaktem.
+- AI: asystent w aplikacji (np. pomocnik dla użytkownika, jak zakładka AI w Hablamos).
+- Nowy wygląd wybrany 2027-01-01 (szczegóły w DESIGN.md); bez klocków.
+
 ## Product Principles
 
 1. Zaczynamy od pomysłu klienta, nie od technologii.

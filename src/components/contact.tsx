@@ -2,12 +2,9 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { Phone, Send, CheckCircle2, AlertCircle } from "lucide-react";
 import { Container } from "@/components/ui/container";
-import { SectionHeading } from "@/components/ui/section-heading";
 import { contactInfo, socialLinks } from "@/lib/data";
-import { fadeInUp } from "@/lib/motion";
 
 type Status = "idle" | "loading" | "success" | "error";
 
@@ -52,50 +49,37 @@ export function Contact() {
   };
 
   return (
-    <section id="kontakt" className="bg-surface py-24 sm:py-28">
+    <section id="kontakt" className="bg-accent py-24 sm:py-32">
       <Container className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-        <div className="lg:col-span-5">
-          <SectionHeading
-            note="kontakt"
-            title="Opowiedz nam o swoim pomyśle"
-            description="Wypełnij formularz lub zadzwoń. Odpowiadamy w ciągu 24 godzin."
-          />
-
-          <motion.div
-            variants={fadeInUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-80px" }}
-            className="mt-10 flex flex-col gap-6"
+        <div className="text-ink lg:col-span-5">
+          <h2 className="title">Opowiedz nam o swoim pomyśle</h2>
+          <p className="mt-6 text-xl leading-snug">
+            Wypełnij formularz lub zadzwoń. Odpowiadamy w ciągu 24 godzin.
+          </p>
+          <a
+            href={`tel:${contactInfo.phone.replace(/\s/g, "")}`}
+            className="mt-8 inline-flex items-center gap-3 text-2xl font-extrabold underline-offset-4 hover:underline focus-visible:outline-ink sm:text-3xl"
           >
-            <a
-              href={`tel:${contactInfo.phone.replace(/\s/g, "")}`}
-              className="flex w-fit items-center gap-3 text-lg font-medium text-foreground transition-colors hover:text-accent"
-            >
-              <span className="flex h-11 w-11 items-center justify-center rounded-full border border-surface-border bg-card text-accent">
-                <Phone className="h-5 w-5" />
-              </span>
-              {contactInfo.phone}
-            </a>
-
-            <div className="flex gap-3">
-              {socialLinks.map((social) => {
-                const Icon = social.icon;
-                return (
-                  <a
-                    key={social.label}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={social.label}
-                    className="flex h-11 w-11 items-center justify-center rounded-full border border-surface-border bg-card text-muted transition-colors hover:border-foreground hover:text-accent"
-                  >
-                    <Icon className="h-4 w-4" />
-                  </a>
-                );
-              })}
-            </div>
-          </motion.div>
+            <Phone aria-hidden className="h-7 w-7" />
+            {contactInfo.phone}
+          </a>
+          <div className="mt-8 flex gap-3">
+            {socialLinks.map((social) => {
+              const Icon = social.icon;
+              return (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={social.label}
+                  className="flex h-12 w-12 items-center justify-center rounded-xl border-2 border-ink text-ink transition-colors hover:bg-ink hover:text-accent focus-visible:outline-ink"
+                >
+                  <Icon className="h-5 w-5" />
+                </a>
+              );
+            })}
+          </div>
         </div>
 
         {status === "success" ? (
@@ -118,11 +102,7 @@ export function Contact() {
             </button>
           </div>
         ) : (
-          <motion.form
-            variants={fadeInUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-80px" }}
+          <form
             onSubmit={handleSubmit}
             className="flex flex-col gap-5 rounded-2xl border border-surface-border bg-card p-6 sm:p-8 lg:col-span-7"
           >
@@ -203,7 +183,7 @@ export function Contact() {
                 </p>
               )}
             </div>
-          </motion.form>
+          </form>
         )}
       </Container>
     </section>

@@ -1,48 +1,29 @@
-"use client";
-
-import { motion } from "framer-motion";
 import { Container } from "@/components/ui/container";
-import { fadeInUp } from "@/lib/motion";
+import { contactInfo } from "@/lib/data";
 
 export function About() {
   return (
-    <section id="o-nas" className="border-t border-surface-border py-24 sm:py-28">
+    <section id="o-nas" className="py-24 sm:py-32">
       <Container>
-        <motion.div
-          variants={fadeInUp}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-80px" }}
-          className="max-w-4xl"
-        >
-          <p className="font-hand text-2xl text-accent">o nas</p>
-          <h2 className="mt-2 text-3xl leading-snug font-semibold tracking-tight text-foreground sm:text-5xl sm:leading-tight">
-            Współpracujemy z każdym, kto ma pomysł. Chętnie pomożemy zamienić go
-            w{" "}
-            <span className="relative inline-block whitespace-nowrap">
-              prawdziwą rzecz.
-              <svg
-                aria-hidden
-                viewBox="0 0 300 16"
-                preserveAspectRatio="none"
-                className="absolute -bottom-2 left-0 h-3 w-full text-accent"
-                fill="none"
-              >
-                <path
-                  d="M3 11c60-7 150-9 294-4"
-                  stroke="currentColor"
-                  strokeWidth="3"
-                  strokeLinecap="round"
-                />
-              </svg>
-            </span>
-          </h2>
-          <p className="mt-10 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
-            Nie musisz mieć gotowego projektu ani wiedzieć, jak ma wyglądać. Razem
-            wybierzemy kolory, projekt i styl, a potem zbudujemy z tego działający
-            produkt — niezależnie od tego, czy jesteś firmą, czy osobą prywatną.
+        <h2 className="text-5xl leading-none font-extrabold tracking-tight sm:text-8xl">
+          Paweł Śleziński
+        </h2>
+        <div className="mt-10 grid gap-8 border-t-4 border-foreground pt-8 lg:grid-cols-2 lg:gap-20">
+          <p className="text-2xl leading-snug sm:text-3xl">
+            Rozmawiasz bezpośrednio z osobą, która buduje Twoją aplikację. Bez pośredników.
           </p>
-        </motion.div>
+          <div>
+            <p className="text-lg leading-relaxed text-muted">
+              Współpracujemy z każdym, kto ma pomysł: z osobą prywatną, szkołą czy firmą.
+            </p>
+            <a
+              href={`tel:${contactInfo.phone.replace(/\s/g, "")}`}
+              className="link mt-6 inline-block text-2xl font-extrabold sm:text-3xl"
+            >
+              {contactInfo.phone}
+            </a>
+          </div>
+        </div>
       </Container>
     </section>
   );

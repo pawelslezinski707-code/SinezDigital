@@ -62,7 +62,7 @@ export default async function ProjectPage({ params }: PageProps) {
               {project.categoryLabel}
             </span>
             {project.demo && (
-              <span className="font-hand text-2xl text-accent">
+              <span className="text-lg font-extrabold text-accent-text">
                 Projekt demonstracyjny
               </span>
             )}
@@ -86,7 +86,7 @@ export default async function ProjectPage({ params }: PageProps) {
               <ul className="mt-6 space-y-4">
                 {project.highlights.map((highlight) => (
                   <li key={highlight} className="flex items-start gap-3">
-                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-accent" />
+                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-accent-text" />
                     <span className="text-base leading-relaxed text-foreground/90">
                       {highlight}
                     </span>
@@ -100,7 +100,7 @@ export default async function ProjectPage({ params }: PageProps) {
                 Podoba Ci się ten styl?
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-muted">
-                Możemy zrobić podobną stronę dla Ciebie — pomożemy też wybrać
+                Możemy zrobić podobną stronę dla Ciebie. Pomożemy też wybrać
                 kolory i styl.
               </p>
               <Link

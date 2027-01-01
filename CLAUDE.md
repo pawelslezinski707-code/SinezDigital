@@ -1,7 +1,7 @@
 # Sinez Digital – strona firmowa
 
 Jednostronicowa strona firmy Sinez Digital (od 26.11.2026 główny profil: tworzenie aplikacji; strony internetowe jako dodatek) (właściciel: Paweł Śleziński). Treści wyłącznie po polsku.
-Stack: Next.js 16 (App Router, Turbopack), React 19, TypeScript, Tailwind v4, framer-motion, lucide-react. Tylko jasny motyw (tryb ciemny usunięty 26.11.2026).
+Stack: Next.js 16 (App Router, Turbopack), React 19, TypeScript, Tailwind v4, framer-motion, lucide-react. Dwa motywy: ciemny (domyślny) i jasny, przełącznik w nagłówku (`theme-toggle.tsx`), wybór w `localStorage` (1.01.2027).
 
 ## Zasady pracy (najważniejsze)
 
@@ -21,12 +21,12 @@ Stack: Next.js 16 (App Router, Turbopack), React 19, TypeScript, Tailwind v4, fr
 ## Struktura
 
 - Prawda o produkcie (klienci, wyróżniki, czego nie wymyślać): `PRODUCT.md`.
-- Treści są w `src/lib/data.ts`: `navLinks`, `services`, `projects`, `processSteps`, `socialLinks`, `contactInfo`.
-- Kolejność sekcji w `src/app/page.tsx`: Hero → Usługi `#uslugi` → Aplikacje `#aplikacje` → Jak pracujemy `#jak-pracujemy` → O nas `#o-nas` → Strony `#strony` → Kontakt `#kontakt`.
+- Treści są w `src/lib/data.ts`: `navLinks`, `projects`, `processSteps`, `socialLinks`, `contactInfo`.
+- Kolejność sekcji w `src/app/page.tsx`: Hero → Jak to idzie `#jak-pracujemy` → Hablamos `#aplikacje` → Kto buduje `#o-nas` → Strony `#strony` → Kontakt `#kontakt`.
 - **`navLinks` musi mieć tę samą kolejność co sekcje na stronie.** Linki w nagłówku i stopce są pisane jako `/#sekcja` (zwykłe `<a>`, nie `next/link`, bo ten nie przewija drugi raz do tej samej sekcji), żeby działały też z podstron. Menu mobilne nie może animować `height` we framer-motion: przywraca to pozycję strony i kasuje skok do sekcji.
 - Strony demo to pliki statyczne w `public/demos/<slug>/`, osadzane iframe'em (`demo-frame.tsx`) na podstronie `/portfolio/[slug]`. Na stronie głównej są tylko dyskretne linki w sekcji `#strony` (`websites.tsx`), bez osobnej sekcji portfolio.
 - Polityka prywatności: `/polityka-prywatnosci`, link w stopce i pod formularzem. Przy dodaniu analityki, cookies, nowych usług zewnętrznych lub zmianie demo zaktualizuj ją.
-- Wygląd (styl „od szkicu do aplikacji”, wybrany przez użytkownika 26.11.2026): ciepłe papierowe tło `#fbf6ee`, tekst `#2a231c`, jeden akcent ceglany `#b5472f` (tokeny w `globals.css`). Czcionki: Instrument Sans (wszystko) + Caveat (`font-hand`) tylko do krótkich odręcznych dopisków. Wspólne klasy `btn-primary`, `btn-ghost`, `field`, `link`.
+- Wygląd: patrz `DESIGN.md` (od 1.01.2027: ciemna paleta #101820 / #263746 / #00C2A8 / #F4F5F6 od właściciela, Rubik). Stary styl „od szkicu do aplikacji” został zastąpiony na życzenie właściciela.
 - **Unikaj wyglądu „AI slop”** (użytkownik to wprost odrzucił): żadnych gradientów (tekst, tło, przyciski, ikony), świecących plam, siatek w tle, plakietek z kropką, pulsujących kropek, monospace'owych nagłówków sekcji, kafelków z gradientowymi ikonami ani mieszania wielu czcionek.
 - Nagłówki bezpieczeństwa w `next.config.ts` (`X-Frame-Options: SAMEORIGIN`, bo dema są w iframe na tej samej domenie). `/api/contact` działa tylko w trybie deweloperskim, na produkcji zwraca 404.
 

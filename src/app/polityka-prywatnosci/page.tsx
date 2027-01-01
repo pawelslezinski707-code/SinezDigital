@@ -31,7 +31,7 @@ export default function PrivacyPolicyPage() {
             Polityka prywatności
           </h1>
           <p className="mt-4 text-sm text-muted">
-            Ostatnia aktualizacja: 26 listopada 2026
+            Ostatnia aktualizacja: 1 stycznia 2027
           </p>
 
           <div className="mt-12 space-y-10">
@@ -125,8 +125,9 @@ export default function PrivacyPolicyPage() {
                 śledzenia odwiedzających.
               </p>
               <p>
-                Strona nie zapisuje też żadnych informacji w pamięci Twojej
-                przeglądarki.
+                Jeśli przełączysz wygląd na jasny lub ciemny, strona zapisze ten
+                wybór w pamięci Twojej przeglądarki. Nie jest on nigdzie
+                wysyłany. Poza tym nic tam nie zapisujemy.
               </p>
             </Section>
 

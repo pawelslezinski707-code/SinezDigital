@@ -1,17 +1,10 @@
 import type { Metadata } from "next";
-import { Instrument_Sans, Caveat } from "next/font/google";
+import { Rubik } from "next/font/google";
 import "./globals.css";
 
-const instrument = Instrument_Sans({
-  variable: "--font-instrument",
+const rubik = Rubik({
+  variable: "--font-rubik",
   subsets: ["latin", "latin-ext"],
-  display: "swap",
-});
-
-const caveat = Caveat({
-  variable: "--font-caveat",
-  subsets: ["latin", "latin-ext"],
-  weight: ["500", "600"],
   display: "swap",
 });
 
@@ -58,8 +51,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="pl"
-      className={`${instrument.variable} ${caveat.variable} h-full antialiased`}
+      suppressHydrationWarning
+      className={`${rubik.variable} h-full antialiased`}
     >
+      <head>
+        {/* Ustawia zapisany wygląd przed pierwszym rysowaniem, żeby strona nie mignęła. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}`,
+          }}
+        />
+      </head>
       <body className="flex min-h-full flex-col bg-background text-foreground">
         {children}
       </body>

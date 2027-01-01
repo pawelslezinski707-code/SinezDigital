@@ -4,9 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
-import { navLinks } from "@/lib/data";
+import { contactInfo, navLinks } from "@/lib/data";
 import { Container } from "@/components/ui/container";
-import { Logo } from "@/components/logo";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 // Kontakt ma w nagłówku własny przycisk, więc nie powtarzamy go w menu.
 const headerLinks = navLinks.filter((link) => link.href !== "#kontakt");
@@ -48,14 +48,13 @@ export function Header() {
     <header
       className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 ${
         isScrolled || isOpen
-          ? "border-surface-border bg-background/95 backdrop-blur"
-          : "border-transparent bg-transparent"
+          ? "border-surface-border bg-background"
+          : "border-transparent bg-background"
       }`}
     >
       <Container>
         <nav className="flex h-18 items-center justify-between py-4" aria-label="Nawigacja główna">
-          <Link href="/" className="flex items-center gap-2.5 text-base font-semibold text-foreground">
-            <Logo className="h-8 w-8" />
+          <Link href="/" className="text-lg font-semibold text-foreground">
             Sinez Digital
           </Link>
 
@@ -64,27 +63,34 @@ export function Header() {
               <a
                 key={link.href}
                 href={`/${link.href}`}
-                className="text-sm text-muted transition-colors hover:text-foreground"
+                className="text-base transition-colors hover:text-accent-text"
               >
                 {link.label}
               </a>
             ))}
           </div>
 
-          <a href={contactHref} className="btn-primary hidden px-5 py-2.5 lg:inline-flex">
-            Napisz do nas
-          </a>
+          <div className="flex items-center gap-4">
+            <a
+              href={`tel:${contactInfo.phone.replace(/\s/g, "")}`}
+              className="hidden text-base font-extrabold hover:text-accent-text lg:inline"
+            >
+              {contactInfo.phone}
+            </a>
 
-          <button
-            ref={menuButtonRef}
-            type="button"
-            onClick={() => setIsOpen((prev) => !prev)}
-            aria-label={isOpen ? "Zamknij menu" : "Otwórz menu"}
-            aria-expanded={isOpen}
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-surface-border text-foreground lg:hidden"
-          >
-            {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
+            <ThemeToggle />
+
+            <button
+              ref={menuButtonRef}
+              type="button"
+              onClick={() => setIsOpen((prev) => !prev)}
+              aria-label={isOpen ? "Zamknij menu" : "Otwórz menu"}
+              aria-expanded={isOpen}
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-surface-border text-foreground lg:hidden"
+            >
+              {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
+          </div>
         </nav>
       </Container>
 
@@ -110,7 +116,7 @@ export function Header() {
                 </a>
               ))}
               <a href={contactHref} onClick={() => setIsOpen(false)} className="btn-primary mt-2">
-                Napisz do nas
+                Opowiedz o pomyśle
               </a>
             </Container>
           </motion.div>

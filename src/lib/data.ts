@@ -1,40 +1,11 @@
 import { InstagramIcon, TikTokIcon } from "@/components/social-icons";
 
 export const navLinks = [
-  { href: "#uslugi", label: "Usługi" },
-  { href: "#aplikacje", label: "Aplikacje" },
-  { href: "#jak-pracujemy", label: "Jak pracujemy" },
-  { href: "#o-nas", label: "O nas" },
+  { href: "#jak-pracujemy", label: "Jak to idzie" },
+  { href: "#aplikacje", label: "Hablamos" },
+  { href: "#o-nas", label: "Kto buduje" },
   { href: "#strony", label: "Strony" },
   { href: "#kontakt", label: "Kontakt" },
-];
-
-export type Service = {
-  title: string;
-  description: string;
-};
-
-export const services: Service[] = [
-  {
-    title: "Aplikacje internetowe",
-    description:
-      "Tworzymy aplikacje od pomysłu do działającego produktu, z kontami użytkowników, panelem administratora i zapisem danych. Działają w przeglądarce i można je zainstalować na telefonie.",
-  },
-  {
-    title: "Pomoc z pomysłem",
-    description:
-      "Masz pomysł, ale nie wiesz, od czego zacząć? Wspólnie ustalimy, co ma robić i dla kogo.",
-  },
-  {
-    title: "Kolory, projekt i styl",
-    description:
-      "Pomożemy wybrać kolory, wygląd i styl, żeby całość pasowała do Twojego pomysłu.",
-  },
-  {
-    title: "Strony internetowe",
-    description:
-      "Jeśli potrzebujesz strony zamiast aplikacji, też ją dla Ciebie zrobimy.",
-  },
 ];
 
 export type ProjectCategory = "firmy" | "prywatne" | "aplikacje";
